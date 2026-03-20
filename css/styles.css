@@ -1,0 +1,159 @@
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #0b1d1d, #000);
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100dvh;
+}
+
+/* Luces */
+.luz {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: yellow;
+    border-radius: 50%;
+    box-shadow: 0 0 10px yellow;
+    animation: flotar 5s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); opacity: 0.2; }
+    50% { transform: translateY(-40px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.2; }
+}
+
+
+@keyframes viento {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Tallo animado */
+.tallo {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: crecer 2s forwards;
+}
+
+@keyframes crecer {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* NUEVO CODIGO*/
+
+
+
+/* Panel central */
+.panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 320px;
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 0, 0.15),
+        rgba(255, 255, 255, 0.05)
+    );
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 0, 0.3);
+
+    color: #fff;
+    text-align: center;
+
+    box-shadow: 0 0 25px rgba(255, 255, 0, 0.2);
+}
+
+/* Título */
+.panel h2 {
+    margin-bottom: 10px;
+    color: #ffe066;
+    text-shadow: 0 0 10px #ffe066;
+}
+
+/* Frase */
+.frase {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+/* Botones */
+.botones button {
+    margin: 8px;
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 0, 0.2);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botones button:hover {
+    background: rgba(255, 255, 0, 0.5);
+    transform: scale(1.05);
+}
+
+/* Dedicatoria */
+.dedicatoria {
+    margin-top: 15px;
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+
+
+/* Ajustes generales para pantallas pequeñas */
+@media (max-width: 480px) {
+
+    .panel {
+        padding: 20px;
+        max-width: 300px; /* 👈 más pequeño en celular */
+    }
+
+    .panel h2 {
+        font-size: 24px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .frase {
+        font-size: 17px;
+    }
+}
+
+
+@media (min-width: 768px) {
+
+    .panel {
+        max-width: 650px; /* 👈 más ancho en PC */
+        padding: 20px 60px; /* 👈 bajamos altura */
+    }
+
+    .panel h2 {
+        font-size: 36px;
+    }
+
+    .frase {
+        font-size: 22px;
+    }
+}
