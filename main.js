@@ -17,14 +17,13 @@ window.addEventListener("load", () => {
 
     // 🔄 Detectar recarga
     const tipoNav = performance.getEntriesByType("navigation")[0]?.type;
-
     if (tipoNav === "reload") {
         localStorage.removeItem("permitido");
         window.location.href = "index.html";
         return;
     }
 
-    // 💡 Luces
+    // 💡 Crear luces (opcional en flores.html)
     for (let i = 0; i < 25; i++) {
         const luz = document.createElement("div");
         luz.classList.add("luz");
@@ -37,7 +36,7 @@ window.addEventListener("load", () => {
         document.body.appendChild(luz);
     }
 
-    // 🛑 Detener audio previo (por seguridad)
+    // 🛑 Detener audio previo
     if (window.miAudio) {
         window.miAudio.pause();
         window.miAudio.currentTime = 0;
@@ -56,7 +55,6 @@ window.addEventListener("load", () => {
     // ▶️ Reproducir
     if (window.miAudio) {
         window.miAudio.loop = true;
-
         window.miAudio.play().catch(() => {
             console.log("Autoplay bloqueado");
         });

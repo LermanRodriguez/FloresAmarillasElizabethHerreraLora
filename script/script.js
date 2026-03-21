@@ -1,7 +1,7 @@
-const svg = document.getElementById("escena");
+const btnFlor = document.getElementById("btnFlor");
+const btnAhora = document.getElementById("btnAhora");
 
-
-/* Luces */
+// Añadir animación de luces en index (opcional)
 for (let i = 0; i < 25; i++) {
     const luz = document.createElement("div");
     luz.classList.add("luz");
@@ -14,10 +14,7 @@ for (let i = 0; i < 25; i++) {
     document.body.appendChild(luz);
 }
 
-
-const btnFlor = document.getElementById("btnFlor");
-const btnAhora = document.getElementById("btnAhora");
-
+// Botones para elegir canción
 btnFlor.addEventListener("click", () => {
     localStorage.setItem("permitido", "true");
     localStorage.setItem("cancion", "floricienta");
