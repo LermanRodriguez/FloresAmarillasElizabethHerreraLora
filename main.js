@@ -18,7 +18,22 @@ for (let i = 0; i < 25; i++) {
     document.body.appendChild(luz);
 }
 
+const permitido2 = localStorage.getItem("permitido");
+
+if (permitido2 !== "true") {
+    window.location.href = "index.html";
+}
+
 window.addEventListener("load", () => {
+
+    const tipoNav = performance.getEntriesByType("navigation")[0].type;
+
+    if (tipoNav === "reload") {
+        localStorage.removeItem("permitido");
+        window.location.href = "index.html";
+        return;
+    }
+
     const cancionGuardada = localStorage.getItem("cancion");
 
     let audio;
@@ -30,7 +45,7 @@ window.addEventListener("load", () => {
     }
 
     if (audio) {
-        audio.loop = true; // opcional
+        audio.loop = true;
         audio.play();
     }
 });
